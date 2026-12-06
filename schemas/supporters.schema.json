@@ -4,26 +4,62 @@
   "title": "Club Neko supporter wall",
   "description": "Edited by staff. Read by the supporter wall (NekoSupporterWall). Every entry with a photo gets the next cell of supporters.png, in file order (tools/build_supporter_photos.py builds it).",
   "type": "object",
-  "required": ["version", "updated", "supporters"],
+  "required": [
+    "version",
+    "updated",
+    "supporters"
+  ],
   "additionalProperties": false,
   "properties": {
-    "version": { "const": 1 },
-    "updated": { "type": "string", "format": "date-time" },
-    "message": { "type": "string", "maxLength": 80 },
+    "version": {
+      "const": 1
+    },
+    "updated": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "message": {
+      "type": "string",
+      "maxLength": 80
+    },
     "supporters": {
       "type": "array",
       "maxItems": 200,
       "items": {
         "type": "object",
-        "required": ["name"],
+        "required": [
+          "name"
+        ],
         "additionalProperties": false,
         "properties": {
-          "name":    { "type": "string", "minLength": 1, "maxLength": 40 },
-          "tier":    { "enum": ["vipplus", "vip", "supporter", "special"] },
-          "caption": { "type": "string", "maxLength": 40 },
-          "photo":   { "type": "string", "pattern": "^[A-Za-z0-9._ -]+\\.(png|jpg|jpeg|webp)$" }
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "tier": {
+            "enum": [
+              "vipplus",
+              "vip",
+              "supporter",
+              "special"
+            ]
+          },
+          "caption": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "photo": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._ -]+\\.(png|jpg|jpeg|webp)$"
+          }
         }
       }
+    },
+    "photoVersion": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Set by the Build supporter photos workflow each time it rebuilds supporters.png; don't edit by hand."
     }
   }
 }

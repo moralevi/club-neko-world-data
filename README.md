@@ -110,7 +110,9 @@ extra people, captions and photos.
 1. Put the picture in `photos/` (png, jpg or webp, any size; it is centre-cropped to a square).
 2. Set that entry's `"photo"` to the file name.
 3. Push. The **Build supporter photos** action rebuilds `supporters.png` (an 8 x 8 grid, one 256 px cell per
-   entry with a photo, in file order; up to 64) and commits it.
+   entry with a photo, in file order; up to 64) and commits it, bumping `photoVersion` in `supporters.json` in the
+   same commit. The world loads `supporters.png?v=<photoVersion>`, so it only fetches the new picture once it is
+   published, through a link no cache has seen. Don't edit `photoVersion` by hand.
 
 VRChat only downloads images from trusted hosts and `raw.githubusercontent.com` isn't one, so the world loads
 `supporters.png` from **GitHub Pages**: `https://moralevi.github.io/club-neko-world-data/supporters.png`.

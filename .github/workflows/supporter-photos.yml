@@ -27,8 +27,18 @@ jobs:
           if git diff --quiet -- supporters.png && git ls-files --error-unmatch supporters.png >/dev/null 2>&1; then
             echo "supporters.png unchanged"; exit 0
           fi
+          # bump photoVersion in the same commit: the world fetches supporters.png?v=<photoVersion>, so it only
+          # asks for the new picture once it's published, and through a link no cache has seen
+          python - <<'EOF'
+          import json, pathlib
+          p = pathlib.Path("supporters.json")
+          d = json.loads(p.read_text(encoding="utf-8"))
+          d["photoVersion"] = int(d.get("photoVersion", 0)) + 1
+          p.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          print("photoVersion", d["photoVersion"])
+          EOF
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add supporters.png
+          git add supporters.png supporters.json
           git commit -m "Rebuild supporters.png"
           git push
